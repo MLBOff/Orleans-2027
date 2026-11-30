@@ -140,7 +140,7 @@ server {
     ssl_protocols       TLSv1.2 TLSv1.3;
 
     location / {
-        proxy_pass http://<IP_SERVEUR_DOCKER>:<PORT_CONTENEUR>;
+        proxy_pass http://192.168.149.7:<PORT_CONTENEUR>;
 
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
@@ -172,7 +172,7 @@ server {
     ssl_protocols       TLSv1.2 TLSv1.3;
 
     location / {
-        proxy_pass https://<IP_SERVEUR_IIS>:443;
+        proxy_pass https://192.168.149.8:443;
 
         proxy_ssl_server_name on;
         proxy_ssl_name iis.orleans.sportludique.fr;
