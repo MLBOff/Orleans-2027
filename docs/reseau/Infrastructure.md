@@ -1,6 +1,6 @@
 ## Schéma logique 
 
-![mon schema](../assets/schema_logique.png)
+![mon schema](../assets/shema_reseau.png)
 
 
 ## Schéma Physique 
