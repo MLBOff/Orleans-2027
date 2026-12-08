@@ -1,21 +1,5 @@
 # Installation et configuration d'Artica 4.5 sous Debian
 
-## Table des matières
-1. [Présentation](#1-présentation)
-2. [Importation des listes noires (Blacklist)](#2-importation-des-listes-noires-blacklist)
-   * [Méthode 1 : Mise à jour automatique](#21-méthode-1--mise-à-jour-automatique-des-catégories)
-   * [Méthode 2 : Importation manuelle](#22-méthode-2--importation-manuelle)
-3. [Création des règles de filtrage web](#3-création-des-règles-de-filtrage-web)
-   * [Créer une nouvelle règle](#31-créer-une-nouvelle-règle)
-   * [Différence entre Blacklist et Whitelist](#32-différence-entre-blacklist-et-whitelist)
-   * [Construire les règles de filtrage web](#33-construire-les-règles-de-filtrage-web)
-   * [Vérifier les bases utilisées](#34-vérifier-les-bases-utilisées)
-   * [Tester les règles de filtrage](#35-tester-les-règles-de-filtrage)
-4. Configuration SSL / HTTPS *(à compléter)*
-5. Configuration des ports du proxy *(à compléter)*
-
----
-
 ## 1. Présentation
 
 Artica est une solution permettant notamment de gérer un serveur proxy, de contrôler l'accès à Internet et de filtrer les sites web consultés par les utilisateurs.
