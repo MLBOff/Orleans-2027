@@ -1,0 +1,2976 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://mlboff.github.io/Orleans-2027/Services/Artica/">
+      
+      
+        <link rel="prev" href="../../Probl%C3%A8me/Stack/">
+      
+      
+        <link rel="next" href="../DNS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Installation et configuration d'Artica 4.5 sous Debian - Orleans 2027 SportLudique</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#installation-et-configuration-dartica-45-sous-debian" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Orleans 2027 SportLudique" class="md-header__button md-logo" aria-label="Orleans 2027 SportLudique" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Orleans 2027 SportLudique
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Installation et configuration d'Artica 4.5 sous Debian
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  📚 Documentation Projet Orleans SportLudique
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Certificat/Autorit%C3%A9Groupe-signer-Par-Prof/" class="md-tabs__link">
+          
+  
+  
+  Certificat
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Hardware/config-Firewall/" class="md-tabs__link">
+          
+  
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Probl%C3%A8me/Cypher/" class="md-tabs__link">
+          
+  
+  
+  Problème
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Services
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reseau/Infrastructure/" class="md-tabs__link">
+          
+  
+  
+  Reseau
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Orleans 2027 SportLudique" class="md-nav__button md-logo" aria-label="Orleans 2027 SportLudique" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Orleans 2027 SportLudique
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📚 Documentation Projet Orleans SportLudique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificat
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certificat
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Certificat/Autorit%C3%A9Groupe-signer-Par-Prof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation PKI — Autorité de Certification Intermédiaire (Site d'Orléans)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Certificat/Gestion-des-certificats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation PKI — Gestion des certificats TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Certificat/Wildcard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation PKI — Certificat Wildcard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Hardware/config-Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration d'un firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Hardware/config-routeur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration d'un routeur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Hardware/config-switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration d'un switch Cisco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Hardware/reinitialisation-routeur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réinitialisation d'un routeur Cisco 1921
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Hardware/reinitialisation-switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démarche reinitalisation Switch Cisco Catalyst 3750
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problème
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Problème
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probl%C3%A8me/Cypher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cypher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probl%C3%A8me/LACP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probl%C3%A8me/Spanning-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spanning-tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probl%C3%A8me/Stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modification du stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et configuration d'Artica 4.5 sous Debian
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et configuration d'Artica 4.5 sous Debian
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Présentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-importation-des-listes-noires-blacklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Importation des listes noires (Blacklist)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Importation des listes noires (Blacklist)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-methode-1-mise-a-jour-automatique-des-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Méthode 1 : Mise à jour automatique des catégories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1. Méthode 1 : Mise à jour automatique des catégories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procédure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-methode-2-importation-manuelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Méthode 2 : Importation manuelle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Méthode 2 : Importation manuelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-telecharger-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Télécharger les listes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-extraire-larchive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Extraire l'archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-preparer-les-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Préparer les catégories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-importer-la-categorie-dans-artica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Importer la catégorie dans Artica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-compiler-la-categorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Compiler la catégorie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-creation-des-regles-de-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Création des règles de filtrage web
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Création des règles de filtrage web">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-creer-une-nouvelle-regle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Créer une nouvelle règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-difference-entre-blacklist-et-whitelist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Différence entre Blacklist et Whitelist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. Différence entre Blacklist et Whitelist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blacklist-liste-noire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blacklist (liste noire)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whitelist-liste-blanche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whitelist (liste blanche)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-construire-les-regles-de-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Construire les règles de filtrage web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verifier-les-bases-utilisees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Vérifier les bases utilisées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-tester-les-regles-de-filtrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Tester les règles de filtrage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuration-du-protocole-ssl-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuration du protocole SSL / HTTPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuration du protocole SSL / HTTPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-pourquoi-configurer-le-ssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Pourquoi configurer le SSL ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-creer-un-certificat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Créer un certificat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-creer-une-regle-de-dechiffrement-ssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Créer une règle de déchiffrement SSL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3. Créer une règle de déchiffrement SSL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quest-ce-quun-objet-representant-les-requetes-a-analyser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un objet représentant les requêtes à analyser ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-appliquer-les-regles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Appliquer les règles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-configuration-des-ports-du-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Configuration des ports du proxy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Configuration des ports du proxy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-port-standard-3128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Port standard : 3128
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1. Port standard : 3128">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemple-de-configuration-cote-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple de configuration côté client
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ports-transparents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Ports transparents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2. Ports transparents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explication-des-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explication des paramètres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-fonctionnement-des-deux-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Fonctionnement des deux ports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Fonctionnement des deux ports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#port-3129-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 3129 : HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-3130-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 3130 : HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-points-de-vigilance-et-verifications-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Points de vigilance et vérifications finales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Points de vigilance et vérifications finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-verifications-des-listes-noires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Vérifications des listes noires
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verifications-du-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Vérifications du filtrage web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-verifications-du-filtrage-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Vérifications du filtrage HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verifications-des-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Vérifications des ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation Technique : Conteneurisation et Déploiement Docker — Projet SportLudique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HSRP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HSRP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IIS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et configuration d'IIS (HTTP &amp; HTTPS) en GUI - Windows Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Stalwart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stalwart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur WEB (Apache)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../itop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Itop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reverse_proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reverse proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syslog-ng/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation Technique : Centralisation des Logs avec Syslog-ng
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/Infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/R%C3%A8gle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Règle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Présentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-importation-des-listes-noires-blacklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Importation des listes noires (Blacklist)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Importation des listes noires (Blacklist)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-methode-1-mise-a-jour-automatique-des-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Méthode 1 : Mise à jour automatique des catégories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1. Méthode 1 : Mise à jour automatique des catégories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procédure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-methode-2-importation-manuelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Méthode 2 : Importation manuelle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Méthode 2 : Importation manuelle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-telecharger-les-listes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Télécharger les listes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-extraire-larchive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Extraire l'archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-preparer-les-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Préparer les catégories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-importer-la-categorie-dans-artica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Importer la catégorie dans Artica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-compiler-la-categorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Compiler la catégorie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-creation-des-regles-de-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Création des règles de filtrage web
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Création des règles de filtrage web">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-creer-une-nouvelle-regle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Créer une nouvelle règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-difference-entre-blacklist-et-whitelist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Différence entre Blacklist et Whitelist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. Différence entre Blacklist et Whitelist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blacklist-liste-noire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blacklist (liste noire)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whitelist-liste-blanche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whitelist (liste blanche)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-construire-les-regles-de-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Construire les règles de filtrage web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verifier-les-bases-utilisees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Vérifier les bases utilisées
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-tester-les-regles-de-filtrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Tester les règles de filtrage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuration-du-protocole-ssl-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuration du protocole SSL / HTTPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuration du protocole SSL / HTTPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-pourquoi-configurer-le-ssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Pourquoi configurer le SSL ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-creer-un-certificat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Créer un certificat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-creer-une-regle-de-dechiffrement-ssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Créer une règle de déchiffrement SSL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3. Créer une règle de déchiffrement SSL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quest-ce-quun-objet-representant-les-requetes-a-analyser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'un objet représentant les requêtes à analyser ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-appliquer-les-regles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Appliquer les règles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-configuration-des-ports-du-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Configuration des ports du proxy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Configuration des ports du proxy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-port-standard-3128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Port standard : 3128
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1. Port standard : 3128">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemple-de-configuration-cote-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple de configuration côté client
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-ports-transparents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Ports transparents
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2. Ports transparents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#explication-des-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explication des paramètres
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-fonctionnement-des-deux-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Fonctionnement des deux ports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Fonctionnement des deux ports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#port-3129-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 3129 : HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-3130-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port 3130 : HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-points-de-vigilance-et-verifications-finales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Points de vigilance et vérifications finales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Points de vigilance et vérifications finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-verifications-des-listes-noires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Vérifications des listes noires
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verifications-du-filtrage-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Vérifications du filtrage web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-verifications-du-filtrage-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Vérifications du filtrage HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verifications-des-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Vérifications des ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="installation-et-configuration-dartica-45-sous-debian">Installation et configuration d'Artica 4.5 sous Debian</h1>
+<h2 id="1-presentation">1. Présentation</h2>
+<p>Artica est une solution permettant notamment de gérer un serveur proxy, de contrôler l'accès à Internet et de filtrer les sites web consultés par les utilisateurs.</p>
+<p>Cette documentation présente les principales étapes de configuration d'Artica 4.5 sous Debian.</p>
+<p>Les opérations abordées sont les suivantes :
+* Importation de listes noires (Blacklist).
+* Création de règles de filtrage web.
+* Configuration du filtrage HTTPS avec déchiffrement SSL/TLS.
+* Configuration des ports du proxy.
+* Vérification du bon fonctionnement du filtrage.</p>
+<blockquote>
+<p><strong>Remarque :</strong> Les notes initiales concernent principalement la configuration d'Artica 4.5. Les commandes d'installation du logiciel sous Debian ne sont pas détaillées dans cette documentation. Elles devront être ajoutées afin d'obtenir une procédure d'installation complète.</p>
+</blockquote>
+<hr />
+<h2 id="2-importation-des-listes-noires-blacklist">2. Importation des listes noires (Blacklist)</h2>
+<p>Une <strong>Blacklist</strong> est une liste contenant des sites web dont l'accès doit être interdit aux utilisateurs. Il est possible d'utiliser les listes fournies par l'<strong>Université Toulouse Capitole (UT Capitole)</strong>.</p>
+<p>Deux méthodes permettent d'importer ces listes dans Artica :
+* La mise à jour automatique des catégories.
+* L'importation manuelle des catégories.</p>
+<h3 id="21-methode-1-mise-a-jour-automatique-des-categories">2.1. Méthode 1 : Mise à jour automatique des catégories</h3>
+<p>Cette méthode consiste à demander directement à Artica de récupérer les listes depuis le serveur de l'université.</p>
+<h4 id="procedure">Procédure</h4>
+<ol>
+<li>Accéder aux paramètres de mise à jour des listes.</li>
+<li>Rechercher la configuration des mises à jour des catégories.</li>
+<li>Renseigner l'URL suivante :
+   <code>text
+   http://ut-capitole.fr</code></li>
+<li>Enregistrer la configuration.</li>
+<li>Lancer ou programmer la mise à jour.</li>
+<li>Vérifier que les catégories ont bien été récupérées.</li>
+</ol>
+<h4 id="explication">Explication</h4>
+<p>Le fichier <code>all.tar.gz</code> est une archive compressée contenant plusieurs catégories de sites web. Ces catégories permettent de classer les sites selon leur contenu :
+* Publicité.
+* Jeux.
+* Réseaux sociaux.
+* Contenus pour adultes.
+* Autres catégories de sites web.</p>
+<p>L'intérêt de cette méthode est d'automatiser la récupération et l'actualisation des listes.</p>
+<blockquote>
+<p><strong>Point important :</strong> Il faut vérifier que la version d'Artica utilisée prend bien en charge ce format et cette URL dans son mécanisme de mise à jour.</p>
+</blockquote>
+<h3 id="22-methode-2-importation-manuelle">2.2. Méthode 2 : Importation manuelle</h3>
+<p>Cette méthode consiste à télécharger les listes depuis le site de Toulouse, puis à les importer manuellement dans Artica.</p>
+<h4 id="etape-1-telecharger-les-listes">Étape 1 : Télécharger les listes</h4>
+<p>Récupérer l'archive contenant les différentes catégories depuis le site de l'Université Toulouse Capitole.</p>
+<h4 id="etape-2-extraire-larchive">Étape 2 : Extraire l'archive</h4>
+<p>Sous Debian, utiliser la commande suivante si l'archive est au format <strong>ZIP</strong> :</p>
+<pre><code class="language-bash">unzip fichier.zip
+</code></pre>
+<p>Si l'archive téléchargée est au format <strong>.tar.gz</strong>, utiliser plutôt :</p>
+<pre><code class="language-bash">tar -xzf fichier.tar.gz
+</code></pre>
+<p>Cette opération permet de récupérer les fichiers et les dossiers contenant les différentes catégories.</p>
+<h4 id="etape-3-preparer-les-categories">Étape 3 : Préparer les catégories</h4>
+<p>Les notes initiales indiquent qu'il faut déplacer ou convertir les fichiers vers un fichier <strong>CSV</strong>.</p>
+<blockquote>
+<p><strong>Attention :</strong> Un simple changement d'extension ne transforme pas un fichier en CSV. Il faut vérifier le format attendu par Artica et adapter les données si nécessaire.</p>
+</blockquote>
+<p>Un fichier <strong>CSV</strong> (<em>Comma-Separated Values</em>) est un fichier texte contenant des données organisées en colonnes, généralement séparées par des virgules ou des points-virgules.</p>
+<h4 id="etape-4-importer-la-categorie-dans-artica">Étape 4 : Importer la catégorie dans Artica</h4>
+<p>Dans l'interface d'administration :
+1. Aller dans <strong>Service filtrage</strong>.
+2. Ouvrir <strong>Vos catégories</strong>.
+3. Cliquer sur <strong>Nouvelle catégorie</strong>.
+4. Renseigner le nom de la catégorie.
+5. Importer le fichier préparé.
+6. Enregistrer la catégorie.</p>
+<h4 id="etape-5-compiler-la-categorie">Étape 5 : Compiler la catégorie</h4>
+<p>Après l'importation, il faut compiler la nouvelle catégorie. La compilation permet de préparer les données importées afin qu'elles puissent être exploitées par le moteur de filtrage.</p>
+<p>Il faut ensuite vérifier :
+* Que la catégorie est correctement enregistrée.
+* Que les domaines attendus sont présents.
+* Que les données ont été correctement prises en compte.</p>
+<hr />
+<h2 id="3-creation-des-regles-de-filtrage-web">3. Création des règles de filtrage web</h2>
+<p>Une fois les catégories disponibles, il faut créer des règles permettant de déterminer quels sites seront accessibles ou bloqués.</p>
+<h3 id="31-creer-une-nouvelle-regle">3.1. Créer une nouvelle règle</h3>
+<p>Dans l'interface Artica :
+1. Accéder à la configuration des règles de filtrage.
+2. Cliquer sur <strong>Nouvelle règle</strong>.
+3. Renseigner les différents paramètres ci-dessous.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paramètre</th>
+<th style="text-align: left;">Valeur / Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nom</strong></td>
+<td style="text-align: left;">Nom permettant d'identifier la règle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Active</strong></td>
+<td style="text-align: left;"><code>Oui</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tous les systèmes</strong></td>
+<td style="text-align: left;">Activé si la règle doit s'appliquer à tous les systèmes concernés.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Liste noire</strong></td>
+<td style="text-align: left;">Bloque les sites appartenant à une liste.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Liste blanche</strong></td>
+<td style="text-align: left;">Autorise les sites appartenant à une liste.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-difference-entre-blacklist-et-whitelist">3.2. Différence entre Blacklist et Whitelist</h3>
+<h4 id="blacklist-liste-noire">Blacklist (liste noire)</h4>
+<p>Une Blacklist contient les sites qui doivent être interdits.</p>
+<p><strong>Exemple :</strong></p>
+<pre><code class="language-text">facebook.com
+site-interdit.fr
+site-publicitaire.com
+</code></pre>
+<p>Si un utilisateur tente d'accéder à un site présent dans cette liste, le proxy doit lui refuser l'accès, selon les règles configurées.</p>
+<h4 id="whitelist-liste-blanche">Whitelist (liste blanche)</h4>
+<p>Une Whitelist contient les sites explicitement autorisés.</p>
+<p><strong>Exemple :</strong></p>
+<pre><code class="language-text">site-entreprise.fr
+site-formation.fr
+site-autorise.com
+</code></pre>
+<p>Cette méthode permet de limiter la navigation à un ensemble de sites autorisés.</p>
+<blockquote>
+<p><strong>Attention :</strong> Il faut vérifier la priorité entre les règles blanches et les règles noires. Une règle d'autorisation peut éventuellement prendre le dessus sur une règle de blocage selon la logique de traitement configurée dans Artica.</p>
+</blockquote>
+<h3 id="33-construire-les-regles-de-filtrage-web">3.3. Construire les règles de filtrage web</h3>
+<p>Après avoir créé les règles, il faut lancer l'action :</p>
+<pre><code class="language-text">Construire les règles de filtrage web
+</code></pre>
+<p>Cette opération permet de générer ou d'actualiser les règles réellement utilisées par le proxy. Il ne suffit donc pas de créer une règle dans l'interface : il faut également s'assurer qu'elle a été prise en compte par le moteur de filtrage.</p>
+<h3 id="34-verifier-les-bases-utilisees">3.4. Vérifier les bases utilisées</h3>
+<p>Accéder à la rubrique :</p>
+<pre><code class="language-text">Bases utilisées
+</code></pre>
+<p>Cette rubrique permet de vérifier les bases et les catégories exploitées par le système de filtrage.</p>
+<p>Il faut notamment contrôler les éléments suivants :
+* Les catégories importées sont présentes.
+* Les listes sont correctement chargées.
+* Les règles utilisent les bonnes catégories.
+* La compilation s'est correctement déroulée.</p>
+<h3 id="35-tester-les-regles-de-filtrage">3.5. Tester les règles de filtrage</h3>
+<p>Pour vérifier que le filtrage fonctionne correctement :
+1. Identifier un site présent dans la Blacklist.
+2. Depuis un poste client utilisant le proxy, tenter d'accéder à ce site.
+3. Vérifier que l'accès est refusé.
+4. Tester également un site autorisé.
+5. Vérifier que celui-ci reste accessible.</p>
+<p><strong>Résultat attendu :</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type de site</th>
+<th style="text-align: left;">Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Site interdit (Blacklist)</td>
+<td style="text-align: left;"><span style="color:red">Accès bloqué</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Site autorisé (Whitelist)</td>
+<td style="text-align: left;">Accès autorisé</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-configuration-du-protocole-ssl-https">4. Configuration du protocole SSL / HTTPS</h2>
+<h3 id="41-pourquoi-configurer-le-ssl">4.1. Pourquoi configurer le SSL ?</h3>
+<p>Le protocole <strong>HTTPS</strong> permet de sécuriser les communications entre un client et un serveur web grâce au chiffrement <strong>TLS</strong> (anciennement SSL). Cependant, ce chiffrement empêche un proxy classique de lire directement le contenu des communications.</p>
+<p>Pour pouvoir analyser le contenu des connexions HTTPS, il est nécessaire de mettre en place une <strong>interception SSL/TLS</strong> (aussi appelée <em>SSL Bump</em> dans certains environnements Squid).</p>
+<p>Cette opération permet au proxy de :
+1. Déchiffrer temporairement les communications.
+2. Les analyser.
+3. Les rechiffrer vers leur destination.</p>
+<blockquote>
+<p><strong>Attention :</strong> L'interception HTTPS nécessite une configuration spécifique et un certificat d'autorité de certification (CA) approuvé par les postes clients. Elle doit également respecter les obligations légales et les règles de confidentialité applicables.</p>
+</blockquote>
+<h3 id="42-creer-un-certificat">4.2. Créer un certificat</h3>
+<p>Dans Artica, créer un certificat en renseignant les informations souhaitées.</p>
+<p>Les informations généralement présentes dans un certificat sont :
+* Nom du certificat.
+* Organisation.
+* Pays.
+* Localité.
+* Autorité de certification.
+* Durée de validité.</p>
+<p>Le certificat utilisé pour l'interception doit permettre au proxy de présenter des certificats reconnus par les postes clients. Il faut donc <strong>installer et approuver le certificat de l'autorité de certification Artica</strong> sur les machines clientes concernées.</p>
+<blockquote>
+<p><strong>Important :</strong> Sans cette confiance, les navigateurs risquent d'afficher des avertissements de sécurité.</p>
+</blockquote>
+<h3 id="43-creer-une-regle-de-dechiffrement-ssl">4.3. Créer une règle de déchiffrement SSL</h3>
+<p>Dans les paramètres de filtrage SSL :
+1. Ajouter une nouvelle règle.
+2. Activer l'option de déchiffrement SSL.
+3. Renseigner le nom de la règle.
+4. Créer un objet représentant les requêtes à analyser.
+5. Définir les critères sur lesquels reposera l'analyse.
+6. Associer le certificat précédemment créé.
+7. Enregistrer la configuration.</p>
+<h4 id="quest-ce-quun-objet-representant-les-requetes-a-analyser">Qu'est-ce qu'un objet représentant les requêtes à analyser ?</h4>
+<p>Il s'agit d'un ensemble de critères permettant de déterminer quelles connexions doivent être concernées par la règle.</p>
+<p>Par exemple, l'analyse peut être basée sur :
+* Les adresses des sites web.
+* Les domaines demandés.
+* Les catégories de sites.
+* Les utilisateurs ou groupes d'utilisateurs.
+* Les destinations concernées.</p>
+<p>L'objectif est de définir précisément quelles connexions HTTPS doivent être déchiffrées et analysées. Il est généralement préférable de prévoir des exceptions pour les services sensibles ou incompatibles avec l'interception TLS.</p>
+<h3 id="44-appliquer-les-regles">4.4. Appliquer les règles</h3>
+<p>Une fois les règles SSL créées :
+1. Vérifier leur activation.
+2. Vérifier les objets associés.
+3. Vérifier le certificat utilisé.
+4. Appliquer ou reconstruire les règles.
+5. Redémarrer ou recharger les services concernés si nécessaire.
+6. Tester depuis un poste client.</p>
+<hr />
+<h2 id="5-configuration-des-ports-du-proxy">5. Configuration des ports du proxy</h2>
+<p>Artica peut utiliser plusieurs ports selon le mode de fonctionnement du proxy. Il faut distinguer deux modes principaux :
+* Le <strong>proxy explicite</strong>.
+* Le <strong>proxy transparent</strong>.</p>
+<h3 id="51-port-standard-3128">5.1. Port standard : 3128</h3>
+<p>Le port <code>3128</code> est le port standard couramment utilisé par Squid. Il correspond généralement au fonctionnement en <strong>proxy explicite</strong>. Dans ce mode, le poste client doit être configuré pour envoyer ses requêtes au proxy.</p>
+<h4 id="exemple-de-configuration-cote-client">Exemple de configuration côté client</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paramètre</th>
+<th style="text-align: left;">Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Adresse du proxy</strong></td>
+<td style="text-align: left;"><code>IP_DU_SERVEUR</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Port</strong></td>
+<td style="text-align: left;"><code>3128</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le proxy reçoit alors les requêtes et les transmet vers Internet.</p>
+<blockquote>
+<p><strong>Important :</strong> L'utilisation du port <code>3128</code> ne signifie pas automatiquement que les connexions HTTPS sont déchiffrées. Un proxy explicite peut gérer des connexions HTTPS avec la méthode <code>CONNECT</code> sans effectuer d'interception TLS.</p>
+</blockquote>
+<h3 id="52-ports-transparents">5.2. Ports transparents</h3>
+<p>Le <strong>proxy transparent</strong> permet de récupérer les requêtes des clients sans que ceux-ci aient nécessairement besoin de configurer manuellement l'adresse du proxy dans leur navigateur. Le réseau doit toutefois être configuré pour rediriger le trafic vers les ports correspondants du proxy.</p>
+<p>D'après les notes initiales, la configuration envisagée est la suivante :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port distant</th>
+<th style="text-align: left;">Port du proxy</th>
+<th style="text-align: left;">Adresse de sortie</th>
+<th style="text-align: left;">Nom du port</th>
+<th style="text-align: left;">HTTPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>80</code></td>
+<td style="text-align: left;"><code>3129</code></td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;">HTTP</td>
+<td style="text-align: left;">Non</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>443</code></td>
+<td style="text-align: left;"><code>3130</code></td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;">HTTPS</td>
+<td style="text-align: left;">Oui</td>
+</tr>
+</tbody>
+</table>
+<h4 id="explication-des-parametres">Explication des paramètres</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paramètre</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Port distant</strong></td>
+<td style="text-align: left;">Port utilisé par le service auquel le client souhaite accéder.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Port du proxy</strong></td>
+<td style="text-align: left;">Port local sur lequel Artica reçoit le trafic redirigé.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Adresse de sortie <code>*</code></strong></td>
+<td style="text-align: left;">Indique probablement que toutes les adresses de destination sont concernées, selon la signification de ce champ dans Artica.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nom du port</strong></td>
+<td style="text-align: left;">Nom permettant d'identifier le service.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HTTPS</strong></td>
+<td style="text-align: left;">Indique si le port est associé au traitement du trafic HTTPS.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-fonctionnement-des-deux-ports">5.3. Fonctionnement des deux ports</h3>
+<h4 id="port-3129-http">Port 3129 : HTTP</h4>
+<p>Le port distant <code>80</code> correspond au trafic HTTP non chiffré. Le trafic est redirigé vers le port <code>3129</code> du proxy pour être analysé.</p>
+<p><strong>Fonctionnement :</strong></p>
+<pre><code class="language-text">Poste client
+     |
+     | Requête HTTP (port 80)
+     |
+     v
+Redirection réseau
+     |
+     v
+Proxy Artica (port 3129)
+     |
+     v
+Analyse et filtrage
+     |
+     v
+Internet
+</code></pre>
+<h4 id="port-3130-https">Port 3130 : HTTPS</h4>
+<p>Le port distant <code>443</code> correspond au trafic HTTPS chiffré. Le trafic est redirigé vers le port <code>3130</code> pour être traité par le mécanisme d'interception SSL/TLS lorsque celui-ci est activé. Ce traitement nécessite une configuration spécifique du proxy, notamment concernant les certificats et les règles de déchiffrement.</p>
+<p><strong>Fonctionnement :</strong></p>
+<pre><code class="language-text">Poste client
+     |
+     | Requête HTTPS (port 443)
+     |
+     v
+Redirection réseau
+     |
+     v
+Proxy Artica (port 3130)
+     |
+     v
+Interception SSL/TLS
+     |
+     v
+Analyse et filtrage
+     |
+     v
+Rechiffrement
+     |
+     v
+Internet
+</code></pre>
+<blockquote>
+<p><strong>Attention :</strong> Les valeurs <code>3129</code> et <code>3130</code> proviennent des notes initiales. Il faut vérifier qu'elles correspondent bien aux ports configurés dans les services Artica et Squid. La simple création d'une entrée dans l'interface ne garantit pas que la redirection réseau fonctionne.</p>
+</blockquote>
+<hr />
+<h2 id="6-points-de-vigilance-et-verifications-finales">6. Points de vigilance et vérifications finales</h2>
+<p>Avant de considérer la configuration comme terminée, il est nécessaire de vérifier les différents composants du système.</p>
+<h3 id="61-verifications-des-listes-noires">6.1. Vérifications des listes noires</h3>
+<ul>
+<li>[ ] Les listes de l'Université Toulouse Capitole ont été récupérées.</li>
+<li>[ ] Les catégories sont correctement importées.</li>
+<li>[ ] Les fichiers respectent le format attendu par Artica.</li>
+<li>[ ] La compilation des catégories a été effectuée.</li>
+<li>[ ] Les catégories apparaissent dans les bases utilisées.</li>
+</ul>
+<h3 id="62-verifications-du-filtrage-web">6.2. Vérifications du filtrage web</h3>
+<ul>
+<li>[ ] Les règles de filtrage sont créées.</li>
+<li>[ ] Les règles sont activées.</li>
+<li>[ ] Les listes noires et blanches sont correctement associées.</li>
+<li>[ ] Les règles de filtrage web ont été construites.</li>
+<li>[ ] Les tests de blocage et d'autorisation sont concluants.</li>
+</ul>
+<h3 id="63-verifications-du-filtrage-https">6.3. Vérifications du filtrage HTTPS</h3>
+<ul>
+<li>[ ] Le certificat de l'autorité de certification a été créé.</li>
+<li>[ ] Le certificat est installé sur les postes clients concernés.</li>
+<li>[ ] Les règles de déchiffrement SSL sont configurées.</li>
+<li>[ ] Les objets de filtrage sont correctement associés.</li>
+<li>[ ] Les exceptions nécessaires sont définies.</li>
+<li>[ ] Les connexions HTTPS sont correctement traitées.</li>
+</ul>
+<h3 id="64-verifications-des-ports">6.4. Vérifications des ports</h3>
+<ul>
+<li>[ ] Le port <code>3128</code> est correctement configuré pour le proxy explicite.</li>
+<li>[ ] Le port <code>3129</code> est configuré pour le traitement HTTP transparent.</li>
+<li>[ ] Le port <code>3130</code> est configuré pour le traitement HTTPS transparent.</li>
+<li>[ ] Les règles de redirection réseau sont opérationnelles.</li>
+<li>[ ] Les services Artica et Squid utilisent les ports attendus.</li>
+</ul>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Cette documentation présente les principales étapes de configuration d'Artica 4.5 sous Debian pour mettre en place un système de proxy et de filtrage web.</p>
+<p>Les différentes opérations permettent de :
+* Importer des listes de sites interdits.
+* Créer des règles de filtrage web.
+* Contrôler les sites accessibles aux utilisateurs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../Probl%C3%A8me/Stack/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Modification du stack">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Modification du stack
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../DNS/" class="md-footer__link md-footer__link--next" aria-label="Next: DNS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                DNS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Projet fictif réalisé par : Matheo LE BOURGOCQ, Nolan BEGUIN, Lorenzo MAS
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
