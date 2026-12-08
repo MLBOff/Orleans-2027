@@ -1,7 +1,12 @@
+---
+hide:
+  - footer
+  - toc
+---
 
 # 📚 Documentation Réseau
 
-**Bienvenue dans ma documentation sur mon projet.**
+**Bienvenue dans la documentation du projet SportLudique du groupe Orleans.**
 
 ## 📖 Sommaire
 
@@ -21,6 +26,13 @@
     - [Stack](<Problème/Stack.md>)
     - [Cypher](<Problème/Cypher.md>)
     - [Spanning-tree](<Problème/Spanning-tree.md>)
+
+
+- [Certificat](<Certificat/index.md>)
+    - [Certification Intermédiaire](<Certificat/AutoritéGroupe-signer-Par-Prof.md>)
+    - [Gestion des certificats](<Certificat/Gestion-des-certificats.md>)
+    - [Wildcard](<Certificat/Wildcard.md>)
+
 
 - [Services](<Services/index.md>)
     - [DHCP](<Services/DHCP.md>)
