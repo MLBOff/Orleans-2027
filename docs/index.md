@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# 📚 Documentation Réseau
+# 📚 Documentation Projet Orleans SportLudique
 
 **Bienvenue dans la documentation du projet SportLudique du groupe Orleans.**
 
