@@ -38,5 +38,4 @@ hide:
     - [DHCP](<Services/DHCP.md>)
     - [Configuration du DNS (Unbound / Bind9)](<Services/DNS.md>)
     - [Configuration de Stalwart](<Services/Stalwart.md>)
-    - [Gestion-des-certificats](<Services/Gestiion-des-certificats.md>)
     - [Artica](<Services/Artica.md>)
