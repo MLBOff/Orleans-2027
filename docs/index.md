@@ -39,4 +39,4 @@ hide:
     - [Configuration du DNS (Unbound / Bind9)](<Services/DNS.md>)
     - [Configuration de Stalwart](<Services/Stalwart.md>)
     - [Gestion-des-certificats](<Service/Gestiion-des-certificats.md>)
-    - [Gestion-de-WildCard](<Service/Wildcard.md>)
+    - [Artica](<Service/Artica.md>)
