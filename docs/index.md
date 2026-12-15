@@ -30,17 +30,19 @@ window.__brainrot=true;
 const MAX=5000;
 const START=40;
 const SPLIT=2;
-const SIZE_MIN=14;
-const SIZE_MAX=28;
+const SIZE_MIN=25;
+const SIZE_MAX=50;
 const SCREAM_CHANCE=1;
 const SCREAM_COOLDOWN=20000;
 const SCREAM_MIN_SCORE=10;
-const VOLUME=1;
+const VOLUME=100;
 const SCREAM_DURATION=5000; /* durée d'affichage en ms (5 secondes) */
 /* Chemins relatifs à la racine du site (docs/) -> docs/image_stal/ */
 const SCREAM_IMGS=[
 'image_stal/flo.png',
 'image_stal/flo-2.jpeg',
+'image_stal/nolan-1.jpeg',
+'image_stal/nolan-2.jpeg',
 'image_stal/nolan-3.jpeg'
 ];
 const SCREAM_SOUND='image_stal/freesound_community-scream-90747.mp3';
