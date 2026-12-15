@@ -8,13 +8,17 @@ hide:
 
 <div id="brainrot-anchor"></div>
 <style>
-#brainrot{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.45}
+#brainrot{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+#brainrot-pops{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .md-main{position:relative;z-index:1}
-#brainrot .b,#brainrot .pt,#brainrot .pop,#brainrot .ring{position:absolute;left:0;top:0;line-height:1;will-change:transform}
-#brainrot .pop{font-weight:700;white-space:nowrap;animation:brpop .9s forwards}
-#brainrot .ring{width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #ffd54a;border-radius:50%}
+.brpop{position:absolute;font-weight:700;white-space:nowrap;animation:brpop .9s forwards}
 #brainrot-btn{position:fixed;bottom:12px;right:16px;z-index:5;border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;background:var(--md-code-bg-color);color:var(--md-default-fg-color)}
+#brainrot-scream{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:brtint 1.6s ease-out forwards}
+#brainrot-scream span{font-size:70vmin;line-height:1;animation:brzoom 1.6s ease-in forwards}
+#brainrot-scream img{max-width:100vw;max-height:100vh;animation:brzoom 1.6s ease-in forwards}
 @keyframes brpop{to{transform:translateY(-50px) scale(1.3);opacity:0}}
+@keyframes brtint{from{background:#7a0000}to{background:#000}}
+@keyframes brzoom{0%{transform:scale(.2) rotate(-6deg)}20%{transform:scale(1.1) rotate(5deg)}40%{transform:scale(1) rotate(-4deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1.6) rotate(0deg)}}
 </style>
 <script>
 (function(){
@@ -22,6 +26,19 @@ if(window.__brainrot) return;
 const anchor=document.getElementById('brainrot-anchor');
 if(!anchor) return;
 window.__brainrot=true;
+/* ===== RÉGLAGES ===== */
+const MAX=5000;
+const START=40;
+const SPLIT=2;
+const SIZE_MIN=14;
+const SIZE_MAX=28;
+const SCREAM_CHANCE=1;
+const SCREAM_COOLDOWN=20000;
+const SCREAM_MIN_SCORE=10;
+const VOLUME=1;
+const SCREAM_IMG='';
+const SCREAM_SOUND='';
+/* ==================== */
 let on=true;
 try{
 const saved=localStorage.getItem('brainrot');
@@ -29,118 +46,203 @@ if(saved==='off') on=false;
 else if(saved==='on') on=true;
 else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) on=false;
 }catch(e){}
-const zone=document.createElement('div'); zone.id='brainrot';
+const cv=document.createElement('canvas'); cv.id='brainrot';
+const ctx=cv.getContext('2d');
+const pops=document.createElement('div'); pops.id='brainrot-pops';
 const btn=document.createElement('button'); btn.id='brainrot-btn'; btn.type='button';
 btn.title='Activer / désactiver les brainrots';
-document.body.appendChild(zone); document.body.appendChild(btn);
+document.body.appendChild(cv); document.body.appendChild(pops); document.body.appendChild(btn);
 const emojis=['🍌','🦈','🪵','☕','🐊','🩰','🧠','🍌','🐘','🦍','🐸','🍕','👽','💀','🥶','🍌'];
 const sparks=['✨','💥','🔥','⭐','💫'];
+const faces=['👹','😱','💀','👁️','🤡','👺'];
 const words=['Tralalero Tralala !','Tung Tung Sahur !','Bombardiro !','Brr brr Patapim !','Ballerina Cappuccina !','Skibidi !','Sigma !','BOOM !','Ohio !','Rizz !'];
-const MAX=40;
-let items=[], score=0, running=false;
+function sprite(ch){
+const c=document.createElement('canvas'); c.width=64; c.height=64;
+const g=c.getContext('2d');
+g.font='50px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+g.textAlign='center'; g.textBaseline='middle';
+g.fillText(ch,32,36);
+return c;
+}
+const emojiSprites=emojis.map(sprite);
+const sparkSprites=sparks.map(sprite);
+let W=0,H=0,dpr=1;
+function resize(){
+dpr=Math.min(2,window.devicePixelRatio||1);
+W=window.innerWidth; H=window.innerHeight;
+cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr);
+}
+resize();
+window.addEventListener('resize',resize);
+let items=[], parts=[], rings=[];
+let score=0, running=false, audioCtx=null, screaming=false, lastScare=0, activePops=0;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function pick(t){return t[Math.floor(Math.random()*t.length)]}
-function label(){btn.textContent=on?('🍌 '+score+' · OFF ?'):'🍌 Activer'}
+function label(){btn.textContent=on?('🍌 '+items.length+' · 💥 '+score+' · OFF ?'):'🍌 Activer'}
+function unlockAudio(){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC) return;
+if(!audioCtx) audioCtx=new AC();
+if(audioCtx.state==='suspended') audioCtx.resume();
+}catch(e){}
+}
+function playScream(){
+try{
+if(SCREAM_SOUND){const a=new Audio(SCREAM_SOUND); a.volume=Math.min(1,VOLUME); a.play(); return;}
+unlockAudio();
+if(!audioCtx) return;
+const t=audioCtx.currentTime, dur=1.4;
+const master=audioCtx.createGain();
+master.gain.setValueAtTime(0,t);
+master.gain.linearRampToValueAtTime(VOLUME,t+0.02);
+master.gain.exponentialRampToValueAtTime(0.001,t+dur);
+master.connect(audioCtx.destination);
+[0,1,2].forEach(function(k){
+const o=audioCtx.createOscillator(); o.type='sawtooth';
+o.frequency.setValueAtTime(500+k*37,t);
+o.frequency.exponentialRampToValueAtTime(1400+k*90,t+0.25);
+o.frequency.exponentialRampToValueAtTime(700+k*50,t+dur);
+const lfo=audioCtx.createOscillator(); const lg=audioCtx.createGain();
+lfo.frequency.value=40+k*7; lg.gain.value=120;
+lfo.connect(lg); lg.connect(o.frequency);
+o.connect(master);
+o.start(t); lfo.start(t); o.stop(t+dur); lfo.stop(t+dur);
+});
+const buf=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*dur),audioCtx.sampleRate);
+const d=buf.getChannelData(0);
+for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+const n=audioCtx.createBufferSource(); n.buffer=buf;
+const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2000;
+const ng=audioCtx.createGain(); ng.gain.value=0.5;
+n.connect(bp); bp.connect(ng); ng.connect(master);
+n.start(t);
+}catch(e){}
+}
+function screamer(){
+if(screaming) return;
+screaming=true; lastScare=Date.now();
+const ov=document.createElement('div'); ov.id='brainrot-scream';
+if(SCREAM_IMG){const im=document.createElement('img'); im.src=SCREAM_IMG; ov.appendChild(im);}
+else{const sp=document.createElement('span'); sp.textContent=pick(faces); ov.appendChild(sp);}
+document.body.appendChild(ov);
+playScream();
+function end(){ov.remove(); screaming=false; document.removeEventListener('keydown',onKey);}
+function onKey(){end()}
+ov.addEventListener('pointerdown',end);
+document.addEventListener('keydown',onKey);
+setTimeout(end,1600);
+}
 function boom(x,y){
 for(let i=0;i<14;i++){
-const p=document.createElement('span');
-p.className='pt'; p.textContent=pick(sparks);
-p.style.left=x+'px'; p.style.top=y+'px';
-zone.appendChild(p);
-const a=rnd(0,6.283), d=rnd(60,170);
-const an=p.animate([
-{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
-{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0.2) rotate('+rnd(-360,360)+'deg)',opacity:0}
-],{duration:rnd(500,1000),easing:'cubic-bezier(.1,.8,.3,1)'});
-an.onfinish=function(){p.remove()};
+const a=rnd(0,6.283), v=rnd(3,10);
+parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0,max:rnd(25,55),sp:pick(sparkSprites),r:rnd(0,6),vr:rnd(-0.3,0.3)});
 }
-const ring=document.createElement('span');
-ring.className='ring'; ring.style.left=x+'px'; ring.style.top=y+'px';
-zone.appendChild(ring);
-const ra=ring.animate([{transform:'scale(0.3)',opacity:1},{transform:'scale(6)',opacity:0}],{duration:450,easing:'ease-out'});
-ra.onfinish=function(){ring.remove()};
+if(parts.length>600) parts.splice(0,parts.length-600);
+rings.push({x:x,y:y,t:0});
+if(rings.length>30) rings.shift();
+if(activePops<6){
+activePops++;
 const w=document.createElement('span');
-w.className='pop'; w.textContent=pick(words);
-w.style.left=Math.max(4,Math.min(x-40,window.innerWidth-170))+'px';
+w.className='brpop'; w.textContent=pick(words);
+w.style.left=Math.max(4,Math.min(x-40,W-170))+'px';
 w.style.top=Math.max(30,y-30)+'px';
-zone.appendChild(w); setTimeout(function(){w.remove()},900);
+pops.appendChild(w);
+setTimeout(function(){w.remove(); activePops--;},900);
 }
-function kill(it){
-it.el.remove();
-const i=items.indexOf(it);
-if(i>-1) items.splice(i,1);
 }
 function spawn(x,y,burst){
-if(items.length>=MAX) kill(items[0]);
-const s=rnd(28,58);
-const el=document.createElement('span');
-el.className='b'; el.textContent=pick(emojis); el.style.fontSize=s+'px';
-zone.appendChild(el);
-const it={el:el,s:s,x:x-s/2,y:y-s/2,vx:rnd(-3,3),vy:rnd(-2,2),r:0,vr:rnd(-6,6)};
-if(burst){it.vx=rnd(-16,16); it.vy=rnd(-18,-4); it.vr=rnd(-30,30);}
+if(items.length>=MAX) return;
+const it={x:x,y:y,vx:rnd(-3,3),vy:rnd(-2,2),r:rnd(0,6),vr:rnd(-0.1,0.1),s:rnd(SIZE_MIN,SIZE_MAX),sp:pick(emojiSprites)};
+if(burst){it.vx=rnd(-12,12); it.vy=rnd(-14,-3); it.vr=rnd(-0.4,0.4);}
 items.push(it);
 }
-function explode(it){
-const cx=it.x+it.s/2, cy=it.y+it.s/2;
-kill(it); score++;
-boom(cx,cy);
-const n=2+Math.floor(Math.random()*3);
-for(let k=0;k<n;k++) spawn(cx,cy,true);
+function removeAt(i){
+items[i]=items[items.length-1];
+items.pop();
+}
+function explode(i){
+const it=items[i];
+const x=it.x, y=it.y;
+removeAt(i); score++;
+boom(x,y);
+for(let k=0;k<SPLIT;k++) spawn(x,y,true);
 label();
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced&&score>=SCREAM_MIN_SCORE&&Date.now()-lastScare>SCREAM_COOLDOWN&&Math.random()<SCREAM_CHANCE) screamer();
 }
 function onDown(ev){
 if(!on||ev.button>0) return;
+unlockAudio();
 const t=ev.target;
 if(t.closest&&t.closest('a,button,input,textarea,select,label,summary,pre,code,table,nav,header,[role=button]')) return;
 for(let i=items.length-1;i>=0;i--){
 const it=items[i];
-if(Math.hypot(ev.clientX-(it.x+it.s/2),ev.clientY-(it.y+it.s/2))<it.s*0.6){explode(it);break;}
+const r=Math.max(it.s*0.6,14);
+const dx=ev.clientX-it.x, dy=ev.clientY-it.y;
+if(dx*dx+dy*dy<r*r){explode(i);break;}
 }
 }
 function onMove(ev){
 if(!on||ev.pointerType!=='mouse') return;
-items.forEach(function(it){
-const dx=it.x+it.s/2-ev.clientX, dy=it.y+it.s/2-ev.clientY, d=Math.hypot(dx,dy);
-if(d<90&&d>0){it.vx+=dx/d*1.2; it.vy+=dy/d*1.2;}
-});
-}
-function step(){
-const W=window.innerWidth, H=window.innerHeight;
-items.forEach(function(it){
-it.vy+=0.25; it.x+=it.vx; it.y+=it.vy; it.r+=it.vr;
-it.vx*=0.995; it.vr*=0.98;
-const mw=W-it.s, mh=H-it.s;
-if(it.x<0){it.x=0;it.vx*=-0.8}
-if(it.x>mw){it.x=mw;it.vx*=-0.8}
-if(it.y<0){it.y=0;it.vy*=-0.8}
-if(it.y>mh){it.y=mh;it.vy*=-0.7;it.vx*=0.97;if(Math.abs(it.vy)<1)it.vy=0}
-});
+const mx=ev.clientX, my=ev.clientY;
 for(let i=0;i<items.length;i++){
-for(let j=i+1;j<items.length;j++){
-const a=items[i], b=items[j];
-const dx=(b.x+b.s/2)-(a.x+a.s/2), dy=(b.y+b.s/2)-(a.y+a.s/2);
-const d=Math.hypot(dx,dy), min=(a.s+b.s)*0.4;
-if(d<min&&d>0){
-const nx=dx/d, ny=dy/d, o=(min-d)/2;
-a.x-=nx*o; a.y-=ny*o; b.x+=nx*o; b.y+=ny*o;
-const t1=a.vx,t2=a.vy; a.vx=b.vx; a.vy=b.vy; b.vx=t1; b.vy=t2;
+const it=items[i];
+const dx=it.x-mx, dy=it.y-my;
+if(dx>90||dx<-90||dy>90||dy<-90) continue;
+const d=Math.hypot(dx,dy);
+if(d<90&&d>0){it.vx+=dx/d*1.2; it.vy+=dy/d*1.2;}
 }
 }
+function frame(){
+ctx.setTransform(1,0,0,1,0,0);
+ctx.clearRect(0,0,cv.width,cv.height);
+ctx.globalAlpha=1;
+for(let i=0;i<items.length;i++){
+const it=items[i], h=it.s/2;
+it.vy+=0.25; it.x+=it.vx; it.y+=it.vy; it.r+=it.vr;
+it.vx*=0.995; it.vr*=0.99;
+if(it.x<h){it.x=h;it.vx*=-0.8}
+else if(it.x>W-h){it.x=W-h;it.vx*=-0.8}
+if(it.y<h){it.y=h;it.vy*=-0.8}
+else if(it.y>H-h){it.y=H-h;it.vy*=-0.6;it.vx*=0.96;it.vr*=0.9;if(Math.abs(it.vy)<1)it.vy=0}
+const c=Math.cos(it.r)*dpr, s=Math.sin(it.r)*dpr;
+ctx.setTransform(c,s,-s,c,it.x*dpr,it.y*dpr);
+ctx.drawImage(it.sp,-h,-h,it.s,it.s);
 }
-items.forEach(function(it){
-it.el.style.transform='translate('+it.x+'px,'+it.y+'px) rotate('+it.r+'deg)';
-});
+for(let i=parts.length-1;i>=0;i--){
+const p=parts[i];
+p.life++;
+if(p.life>=p.max){parts[i]=parts[parts.length-1]; parts.pop(); continue;}
+p.vy+=0.15; p.vx*=0.97; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+const c=Math.cos(p.r)*dpr, s=Math.sin(p.r)*dpr;
+ctx.globalAlpha=1-p.life/p.max;
+ctx.setTransform(c,s,-s,c,p.x*dpr,p.y*dpr);
+ctx.drawImage(p.sp,-12,-12,24,24);
+}
+ctx.globalAlpha=1;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.strokeStyle='#ffd54a'; ctx.lineWidth=4;
+for(let i=rings.length-1;i>=0;i--){
+const g=rings[i];
+g.t++;
+if(g.t>26){rings.splice(i,1); continue;}
+ctx.globalAlpha=1-g.t/26;
+ctx.beginPath(); ctx.arc(g.x,g.y,10+g.t*4,0,6.283); ctx.stroke();
+}
+ctx.globalAlpha=1;
 }
 function loop(){
 if(!on){running=false;return;}
-step();
+frame();
 requestAnimationFrame(loop);
 }
 function setOn(v){
 on=v;
 try{localStorage.setItem('brainrot',v?'on':'off');}catch(e){}
-zone.style.display=v?'':'none';
-if(v&&items.length===0){for(let i=0;i<8;i++) spawn(rnd(40,Math.max(60,window.innerWidth-40)),rnd(20,200),false);}
+cv.style.display=v?'':'none';
+pops.style.display=v?'':'none';
+if(v&&items.length===0){for(let i=0;i<START;i++) spawn(rnd(30,Math.max(60,W-30)),rnd(20,200),false);}
 label();
 if(v&&!running){running=true;loop();}
 }
@@ -150,9 +252,10 @@ document.addEventListener('pointermove',onMove);
 const watch=setInterval(function(){
 if(!document.body.contains(anchor)){
 clearInterval(watch);
-zone.remove(); btn.remove();
+cv.remove(); pops.remove(); btn.remove();
 document.removeEventListener('pointerdown',onDown);
 document.removeEventListener('pointermove',onMove);
+window.removeEventListener('resize',resize);
 on=false; window.__brainrot=false;
 }
 },1000);
