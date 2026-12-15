@@ -13,12 +13,12 @@ hide:
 .md-main{position:relative;z-index:1}
 .brpop{position:absolute;font-weight:700;white-space:nowrap;animation:brpop .9s forwards}
 #brainrot-btn{position:fixed;bottom:12px;right:16px;z-index:5;border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;background:var(--md-code-bg-color);color:var(--md-default-fg-color)}
-#brainrot-scream{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:brtint 1.6s ease-out forwards}
-#brainrot-scream span{font-size:70vmin;line-height:1;animation:brzoom 1.6s ease-in forwards}
-#brainrot-scream img{max-width:100vw;max-height:100vh;animation:brzoom 1.6s ease-in forwards}
+#brainrot-scream{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:brtint 5s ease-out forwards}
+#brainrot-scream span{font-size:70vmin;line-height:1;animation:brzoom 5s ease-in forwards}
+#brainrot-scream img{max-width:100vw;max-height:100vh;animation:brzoom 5s ease-in forwards}
 @keyframes brpop{to{transform:translateY(-50px) scale(1.3);opacity:0}}
 @keyframes brtint{from{background:#7a0000}to{background:#000}}
-@keyframes brzoom{0%{transform:scale(.2) rotate(-6deg)}20%{transform:scale(1.1) rotate(5deg)}40%{transform:scale(1) rotate(-4deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1.6) rotate(0deg)}}
+@keyframes brzoom{0%{transform:scale(.2) rotate(-6deg)}8%{transform:scale(1.1) rotate(5deg)}16%{transform:scale(1) rotate(-4deg)}24%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1.6) rotate(0deg)}}
 </style>
 <script>
 (function(){
@@ -36,8 +36,14 @@ const SCREAM_CHANCE=1;
 const SCREAM_COOLDOWN=20000;
 const SCREAM_MIN_SCORE=10;
 const VOLUME=1;
-const SCREAM_IMG='';
-const SCREAM_SOUND='';
+const SCREAM_DURATION=5000; /* durée d'affichage en ms (5 secondes) */
+/* Chemins relatifs à la racine du site (docs/) -> docs/image_stal/ */
+const SCREAM_IMGS=[
+'image_stal/flo.png',
+'image_stal/flo-2.jpeg',
+'image_stal/nolan-3.jpeg'
+];
+const SCREAM_SOUND='image_stal/freesound_community-scream-90747.mp3';
 /* ==================== */
 let on=true;
 try{
@@ -66,6 +72,9 @@ return c;
 }
 const emojiSprites=emojis.map(sprite);
 const sparkSprites=sparks.map(sprite);
+/* Précharge les images et le son pour éviter le délai à l'affichage */
+SCREAM_IMGS.forEach(function(src){const im=new Image(); im.src=src;});
+if(SCREAM_SOUND){try{const pre=new Audio(SCREAM_SOUND); pre.preload='auto';}catch(e){}}
 let W=0,H=0,dpr=1;
 function resize(){
 dpr=Math.min(2,window.devicePixelRatio||1);
@@ -75,7 +84,7 @@ cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr);
 resize();
 window.addEventListener('resize',resize);
 let items=[], parts=[], rings=[];
-let score=0, running=false, audioCtx=null, screaming=false, lastScare=0, activePops=0;
+let score=0, running=false, audioCtx=null, screaming=false, lastScare=0, activePops=0, screamAudio=null;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function pick(t){return t[Math.floor(Math.random()*t.length)]}
 function label(){btn.textContent=on?('🍌 '+items.length+' · 💥 '+score+' · OFF ?'):'🍌 Activer'}
@@ -87,9 +96,8 @@ if(!audioCtx) audioCtx=new AC();
 if(audioCtx.state==='suspended') audioCtx.resume();
 }catch(e){}
 }
-function playScream(){
+function playSynthScream(){
 try{
-if(SCREAM_SOUND){const a=new Audio(SCREAM_SOUND); a.volume=Math.min(1,VOLUME); a.play(); return;}
 unlockAudio();
 if(!audioCtx) return;
 const t=audioCtx.currentTime, dur=1.4;
@@ -119,19 +127,42 @@ n.connect(bp); bp.connect(ng); ng.connect(master);
 n.start(t);
 }catch(e){}
 }
+function playScream(){
+try{
+if(SCREAM_SOUND){
+screamAudio=new Audio(SCREAM_SOUND);
+screamAudio.volume=Math.min(1,VOLUME);
+const p=screamAudio.play();
+if(p&&p.catch) p.catch(function(){playSynthScream();});
+return;
+}
+}catch(e){}
+playSynthScream();
+}
+function stopScream(){
+if(screamAudio){try{screamAudio.pause();}catch(e){} screamAudio=null;}
+}
 function screamer(){
 if(screaming) return;
 screaming=true; lastScare=Date.now();
 const ov=document.createElement('div'); ov.id='brainrot-scream';
-if(SCREAM_IMG){const im=document.createElement('img'); im.src=SCREAM_IMG; ov.appendChild(im);}
-else{const sp=document.createElement('span'); sp.textContent=pick(faces); ov.appendChild(sp);}
+if(SCREAM_IMGS.length){
+const im=document.createElement('img'); im.src=pick(SCREAM_IMGS); ov.appendChild(im);
+}else{
+const sp=document.createElement('span'); sp.textContent=pick(faces); ov.appendChild(sp);
+}
 document.body.appendChild(ov);
 playScream();
-function end(){ov.remove(); screaming=false; document.removeEventListener('keydown',onKey);}
+let timer=null;
+function end(){
+if(timer){clearTimeout(timer); timer=null;}
+ov.remove(); screaming=false; stopScream();
+document.removeEventListener('keydown',onKey);
+}
 function onKey(){end()}
 ov.addEventListener('pointerdown',end);
 document.addEventListener('keydown',onKey);
-setTimeout(end,1600);
+timer=setTimeout(end,SCREAM_DURATION);
 }
 function boom(x,y){
 for(let i=0;i<14;i++){
@@ -256,6 +287,7 @@ cv.remove(); pops.remove(); btn.remove();
 document.removeEventListener('pointerdown',onDown);
 document.removeEventListener('pointermove',onMove);
 window.removeEventListener('resize',resize);
+stopScream();
 on=false; window.__brainrot=false;
 }
 },1000);

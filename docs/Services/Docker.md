@@ -1,12 +1,11 @@
-# Documentation Technique : Conteneurisation et Déploiement Docker — Projet SportLudique
+## Documentation Technique : Conteneurisation et Déploiement Docker — Projet SportLudique
 
 ---
 
 ## 1. Contexte et Objectifs
-Cette documentation détaille la mise en place, l'installation et le déploiement de l'application web **SportLudique** (interface web PHP et serveur temps réel Socket.IO sous Node.js) via **Docker** et **Docker Compose**.
+Cette documentation détaille la mise en place, l'installation et le déploiement de l'application web **Puissance SportLudique** (interface web PHP et serveur temps réel Socket.IO sous Node.js) via **Docker** et **Docker Compose**.
 
 * **Répertoire de travail sur la VM :** `/opt/socket.io-eleve`
-* **Utilisateur système :** `adminma` (`vmdocker`)
 * **Ports exposés :**
   * `8000` : Interface web front-end (PHP)
   * `3000` : Serveur temps réel / multijoueur (Node.js / Socket.IO)
@@ -42,9 +41,9 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 ```
 
 ### 2.3. Gestion des droits utilisateur et vérification
-Pour éviter d'utiliser `sudo` à chaque commande Docker avec l'utilisateur `adminma` :
+Pour éviter d'utiliser `sudo` à chaque commande Docker avec l'utilisateur utilisé :
 ```bash
-sudo usermod -aG docker adminma
+sudo usermod -aG docker '<user utilisé>'
 newgrp docker
 
 # Vérification des versions installées
