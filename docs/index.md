@@ -35,7 +35,7 @@ const SIZE_MAX=50;
 const SCREAM_CHANCE=1;
 const SCREAM_COOLDOWN=20000;
 const SCREAM_MIN_SCORE=10;
-const VOLUME=100;
+const VOLUME=1000;
 const SCREAM_DURATION=5000; /* durée d'affichage en ms (5 secondes) */
 /* Chemins relatifs à la racine du site (docs/) -> docs/image_stal/ */
 const SCREAM_IMGS=[
@@ -47,12 +47,10 @@ const SCREAM_IMGS=[
 ];
 const SCREAM_SOUND='image_stal/freesound_community-scream-90747.mp3';
 /* ==================== */
-let on=true;
+let on=false; /* désactivé par défaut à la première connexion */
 try{
 const saved=localStorage.getItem('brainrot');
-if(saved==='off') on=false;
-else if(saved==='on') on=true;
-else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) on=false;
+if(saved==='on') on=true;
 }catch(e){}
 const cv=document.createElement('canvas'); cv.id='brainrot';
 const ctx=cv.getContext('2d');
