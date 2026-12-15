@@ -9,7 +9,8 @@ hide:
 <div id="brainrot" aria-label="Zone brainrot interactive"></div>
 <div id="brainrot"></div>
 <style>
-#brainrot{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.85}
+#brainrot{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.6}
+.md-main{position:relative;z-index:1}
 #brainrot .b{position:absolute;left:0;top:0;line-height:1;will-change:transform}
 #brainrot .pop{position:absolute;font-weight:700;white-space:nowrap;animation:brpop .9s forwards}
 #brainrot .pt{position:absolute;font-size:1.5rem;line-height:1;will-change:transform}
